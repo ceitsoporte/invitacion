@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#061431" />
+  <title>Gran Inauguración CEITSA Querétaro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #061431;
+      --navy-deep: #031027;
+      --navy-soft: #102246;
+      --gold: #d9ad21;
+      --gold-soft: #f0cf67;
+      --white: #f8f9fc;
+      --muted: rgba(248,249,252,.78);
+      --border: rgba(217,173,33,.86);
+      --shadow: 0 22px 65px rgba(0,0,0,.32);
+      --gold-glow: rgba(240,207,103,.24);
+      --glass: rgba(255,255,255,.035);
+      --line-soft: rgba(240,207,103,.22);
+      --max: 1100px;
+      --section-bg: radial-gradient(circle at 50% 42%, rgba(55, 91, 158, .22), transparent 36%), linear-gradient(180deg, #081735 0%, #05122e 100%);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--navy-deep);
+    }
+
+    body {
+      margin: 0;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(38,69,124,.24), transparent 36%),
+        linear-gradient(180deg, #0c1b3d 0%, var(--navy-deep) 100%);
+      font-family: "Montserrat", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .invitation {
+      width: min(100%, 1440px);
+      margin: 0 auto;
+      background: var(--section-bg);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .invitation::before,
+    .invitation::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .invitation::before {
+      inset: 12px;
+      border: 1px solid rgba(240,207,103,.64);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.05),
+        0 0 0 1px rgba(217,173,33,.12),
+        0 0 30px rgba(217,173,33,.11);
+    }
+
+    .invitation::after {
+      inset: 24px;
+      border: 1px solid rgba(240,207,103,.26);
+      opacity: .95;
+      box-shadow: inset 0 0 18px rgba(217,173,33,.03);
+    }
+
+    .window {
+      height: 100svh;
+      min-height: 100svh;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(28px, 4vw, 58px) clamp(20px, 4.5vw, 64px);
+      overflow: hidden;
+      scroll-snap-align: start;
+    }
+
+    .window::before {
+      display: none;
+    }
+
+    .window + .window {
+      border-top: 0;
+    }
+
+    .window-inner {
+      width: min(100%, var(--max));
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Capa ambiental unificada: más profundidad sin cambiar el color base */
+    .window::after {
+      content: "";
+      position: absolute;
+      inset: -5%;
+      pointer-events: none;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 28%, rgba(240,207,103,.055), transparent 19%),
+        radial-gradient(circle at 82% 34%, rgba(84,119,184,.085), transparent 23%),
+        radial-gradient(circle at 50% 78%, rgba(240,207,103,.035), transparent 22%),
+        radial-gradient(circle at 50% 50%, rgba(67,104,171,.08), transparent 42%);
+      opacity: .92;
+      animation: ambientDrift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientDrift {
+      0%   { transform: translate3d(-.4%, -.5%, 0) scale(1); opacity: .78; }
+      100% { transform: translate3d(.5%, .7%, 0) scale(1.025); opacity: 1; }
+    }
+
+    /* Partículas doradas discretas. Se generan por JavaScript dentro de cada sección. */
+    .particle-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: rgba(240,207,103,.78);
+      box-shadow:
+        0 0 5px rgba(240,207,103,.34),
+        0 0 12px rgba(240,207,103,.12);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: particleFloat var(--duration) ease-in-out var(--delay) infinite;
+    }
+
+    .particle:nth-child(3n) {
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 0 6px rgba(255,255,255,.18);
+    }
+
+    .particle:nth-child(5n) {
+      filter: blur(.35px);
+    }
+
+    @keyframes particleFloat {
+      0%, 100% {
+        transform: translate3d(0, 14px, 0) scale(.82);
+        opacity: 0;
+      }
+      18% { opacity: var(--opacity); }
+      50% {
+        transform: translate3d(var(--drift), -10px, 0) scale(1.05);
+        opacity: calc(var(--opacity) * .9);
+      }
+      82% { opacity: calc(var(--opacity) * .55); }
+    }
+
+    /* Líneas ornamentales suaves en cada sección */
+    .window-inner::before,
+    .window-inner::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: min(72%, 620px);
+      height: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, var(--line-soft), transparent);
+      opacity: .55;
+      pointer-events: none;
+    }
+
+    .window-inner::before { top: -18px; }
+    .window-inner::after { bottom: -18px; }
+
+    .logo {
+      width: clamp(150px, 19vw, 235px);
+      margin-inline: auto;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,.18)) drop-shadow(0 0 18px rgba(240,207,103,.08));
+      transition: transform .45s ease, filter .45s ease;
+    }
+
+    .logo.logo-small {
+      width: clamp(110px, 14vw, 170px);
+    }
+
+    .eyebrow {
+      margin: clamp(18px, 2.2vh, 28px) 0 0;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: .38em;
+      font-size: clamp(.72rem, 1.25vw, 1rem);
+      font-weight: 300;
+      text-shadow: 0 0 18px rgba(255,255,255,.08);
+    }
+
+    .hero-title,
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      color: var(--gold);
+      text-align: center;
+      font-weight: 600;
+      line-height: .98;
+      text-wrap: balance;
+    }
+
+    .hero-title {
+      margin: clamp(12px, 1.7vh, 18px) auto clamp(22px, 3.2vh, 36px);
+      font-size: clamp(2.55rem, 6.5vw, 5.8rem);
+      letter-spacing: -.03em;
+      text-shadow: 0 0 20px rgba(240,207,103,.16), 0 0 46px rgba(240,207,103,.07);
+      position: relative;
+    }
+
+    .hero-title::after {
+      content: "";
+      display: block;
+      width: min(170px, 34vw);
+      height: 1px;
+      margin: clamp(13px, 1.8vh, 18px) auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+      box-shadow: 0 0 14px rgba(240,207,103,.18);
+      opacity: .7;
+    }
+
+    /* Fondo unificado en toda la invitación */
+    .window-1,
+    .window-2,
+    .window-3 {
+      background: var(--section-bg);
+    }
+
+    .window-1 .window-inner {
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .hero-copy {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    .window-1 .hero-copy .eyebrow {
+      margin-top: clamp(14px, 2vh, 22px);
+    }
+
+    .window-1 .hero-copy .hero-title {
+      margin-top: clamp(12px, 1.7vh, 20px);
+      margin-bottom: 0;
+    }
+
+    /* WINDOW 1: composición vertical más equilibrada y con respiración */
+    @media (min-width: 761px) {
+      .window-1 {
+        padding-top: clamp(38px, 5.5svh, 52px);
+        padding-bottom: clamp(34px, 5svh, 46px);
+      }
+
+      .window-1 .logo {
+        width: clamp(195px, 20svh, 245px);
+      }
+
+      .window-1 .eyebrow {
+        font-size: clamp(.92rem, 1.95svh, 1.2rem);
+        letter-spacing: .4em;
+      }
+
+      .window-1 .hero-title {
+        font-size: clamp(3.4rem, 7.7svh, 5.75rem);
+      }
+
+      .window-1 .photo-printer {
+        flex: 0 0 auto;
+        width: min(560px, 49vw, 56svh);
+        height: auto;
+        aspect-ratio: 500 / 430;
+        margin-top: clamp(72px, 8.5svh, 96px);
+      }
+
+      .window-1 .invited {
+        flex: 0 0 auto;
+        margin-top: clamp(-24px, -2.2svh, -14px);
+        font-size: clamp(.94rem, 1.85svh, 1.16rem);
+        letter-spacing: .46em;
+      }
+    }
+
+    .photo-printer {
+      --printer-w: clamp(265px, 46vw, 500px);
+      width: var(--printer-w);
+      height: clamp(250px, 38vw, 430px);
+      position: relative;
+      display: grid;
+      place-items: start center;
+      margin-inline: auto;
+      perspective: 1000px;
+      isolation: isolate;
+    }
+
+    .photo-printer::before {
+      content: "";
+      position: absolute;
+      inset: 15% 10% 8%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,207,103,.12), rgba(68,104,168,.06) 45%, transparent 72%);
+      filter: blur(18px);
+      z-index: -1;
+      animation: ambientPulse 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ambientPulse {
+      0%, 100% { opacity: .45; transform: scale(.96); }
+      50% { opacity: .9; transform: scale(1.04); }
+    }
+
+    .receiver-wrap {
+      width: 100%;
+      position: relative;
+      z-index: 3;
+      filter: drop-shadow(0 18px 28px rgba(0,0,0,.38)) drop-shadow(0 0 16px rgba(240,207,103,.07));
+    }
+
+    .receiver-wrap img {
+      width: 100%;
+      object-fit: contain;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* La foto se desplaza dentro de una ventana recortada y queda por encima
+       del receptor para que pueda verse completa mientras parece salir de su ranura. */
+    .print-window {
+      position: absolute;
+      z-index: 5;
+      left: 15%;
+      top: 6.2%;
+      width: 70%;
+      height: 92.5%;
+      overflow: hidden;
+      border-radius: 2px 2px 8px 8px;
+      box-shadow: inset 0 7px 10px -10px rgba(0,0,0,.55);
+    }
+
+    .photo-strip {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 100%;
+      transform: translate(-50%, -108%);
+      transform-origin: 50% 0;
+      z-index: 1;
+      animation: printPhoto 7.2s cubic-bezier(.18,.74,.15,1) 1.05s forwards;
+      will-change: transform;
+      filter: drop-shadow(0 7px 10px rgba(0,0,0,.30));
+    }
+
+    .photo-strip img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    @keyframes printPhoto {
+      0%   { transform: translate(-50%, -108%); }
+      10%  { transform: translate(-50%, -99%); }
+      22%  { transform: translate(-50%, -82%); }
+      40%  { transform: translate(-50%, -52%); }
+      58%  { transform: translate(-50%, -22%); }
+      74%  { transform: translate(-50%, -10%); }
+      88%  { transform: translate(-50%, -5%); }
+      94%  { transform: translate(-50%, -3%); }
+      100% { transform: translate(-50%, -2%); }
+    }
+
+    .invited {
+      margin: clamp(6px, 1.2vh, 14px) 0 0;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: .42em;
+      font-size: clamp(.78rem, 1.55vw, 1.08rem);
+      font-weight: 300;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.4vw, 18px);
+      text-shadow: 0 0 14px rgba(255,255,255,.08);
+    }
+
+    .invited::before,
+    .invited::after {
+      content: "";
+      width: clamp(28px, 5vw, 64px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(240,207,103,.7));
+      opacity: .75;
+    }
+
+    .invited::after {
+      background: linear-gradient(90deg, rgba(240,207,103,.7), transparent);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.38);
+      border-radius: 16px;
+      opacity: .72;
+      box-shadow: 0 0 18px rgba(240,207,103,.10), inset 0 0 12px rgba(255,255,255,.03);
+    }
+
+    .scroll-cue::after {
+      content: "";
+      width: 3px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: scrollCue 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollCue {
+      0% { transform: translate(-50%, 0); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translate(-50%, 13px); opacity: 0; }
+    }
+
+    /* WINDOW 2 */
+    .window-2 {
+      height: auto;
+      min-height: 100svh;
+      overflow: visible;
+    }
+
+    .window-2 .window-inner {
+      display: grid;
+      gap: clamp(22px, 3vh, 34px);
+      align-content: center;
+    }
+
+    .intro-card {
+      border: 1px solid var(--border);
+      padding: clamp(22px, 3.4vw, 38px) clamp(20px, 4vw, 46px);
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.008));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.025), 0 18px 40px rgba(0,0,0,.14);
+      backdrop-filter: blur(8px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 0 42%, rgba(255,255,255,.035) 50%, transparent 58%);
+      transform: translateX(-120%);
+      animation: cardSheen 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes cardSheen {
+      0%, 58% { transform: translateX(-120%); }
+      78%, 100% { transform: translateX(120%); }
+    }
+
+    .section-title {
+      margin: 0 0 clamp(18px, 2.4vh, 26px);
+      font-size: clamp(1.65rem, 3.3vw, 2.8rem);
+      line-height: 1.06;
+      letter-spacing: .02em;
+      text-shadow: 0 0 18px rgba(240,207,103,.14), 0 0 38px rgba(240,207,103,.06);
+    }
+
+    .intro-text {
+      max-width: 900px;
+      margin: 0 auto;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: clamp(.96rem, 1.55vw, 1.15rem);
+      line-height: 1.78;
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: .08em;
+      text-align: justify;
+      color: rgba(255,255,255,.92);
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: minmax(210px, .65fr) 1.8fr;
+      gap: clamp(24px, 4vw, 44px);
+      align-items: stretch;
+    }
+
+    .date-card {
+      border-right: 1px solid var(--gold);
+      padding: clamp(10px, 2vw, 18px) clamp(22px, 3vw, 34px) clamp(10px, 2vw, 18px) 0;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      text-align: center;
+      min-height: 220px;
+      position: relative;
+    }
+
+    .date-card::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: 16%;
+      bottom: 16%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--gold-soft), transparent);
+      box-shadow: 0 0 12px rgba(240,207,103,.18);
+      opacity: .7;
+    }
+
+    .weekday {
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .day-number {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(4rem, 8vw, 6.5rem);
+      line-height: .9;
+      margin: 0;
+      color: var(--white);
+      text-shadow: 0 0 18px rgba(240,207,103,.10);
+    }
+
+    .month {
+      margin-top: 8px;
+      text-transform: uppercase;
+      font-size: clamp(.88rem, 1.6vw, 1.1rem);
+      letter-spacing: .17em;
+    }
+
+    .year {
+      margin-top: 7px;
+      color: var(--gold-soft);
+      letter-spacing: .16em;
+      font-size: .9rem;
+    }
+
+    .time {
+      width: 100%;
+      max-width: 180px;
+      margin-top: 12px;
+      border-top: 1px solid var(--gold);
+      padding-top: 9px;
+      font-size: .78rem;
+      letter-spacing: .08em;
+    }
+
+    .venue-link {
+      position: relative;
+      height: clamp(220px, 29svh, 320px);
+      min-height: 220px;
+      overflow: hidden;
+      border: 1px solid rgba(217,173,33,.55);
+      text-decoration: none;
+      background: #0d1c3e;
+      box-shadow: 0 18px 42px rgba(0,0,0,.30), 0 0 0 1px rgba(255,255,255,.02) inset;
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+
+    .venue-link img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+      object-position: center;
+      transition: transform .45s ease, filter .45s ease;
+    }
+
+    .venue-link::after {
+      content: "Ver ubicación";
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      padding: 9px 13px;
+      background: rgba(3,16,39,.84);
+      border: 1px solid var(--gold);
+      color: #fff;
+      text-transform: uppercase;
+      font-size: .72rem;
+      letter-spacing: .16em;
+      backdrop-filter: blur(6px);
+    }
+
+    .venue-link:hover,
+    .venue-link:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(240,207,103,.82);
+      box-shadow: 0 22px 48px rgba(0,0,0,.34), 0 0 22px rgba(240,207,103,.08);
+      outline: none;
+    }
+
+    .venue-link:hover img,
+    .venue-link:focus-visible img {
+      transform: scale(1.035);
+      filter: brightness(.84) saturate(1.04);
+    }
+
+    /* WINDOW 3 */
+    .window-3 {
+      height: auto;
+      min-height: 100svh;
+    }
+
+    .finale {
+      width: min(100%, 900px);
+      min-height: 0;
+      margin-inline: auto;
+      text-align: center;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      align-content: center;
+      row-gap: clamp(30px, 4.2svh, 44px);
+      padding-block: clamp(14px, 2.2svh, 24px);
+    }
+
+    .window-3 .logo.logo-small {
+      width: clamp(135px, 15vw, 185px);
+      margin-bottom: clamp(2px, .6svh, 7px);
+    }
+
+    .window-3 .mini-line {
+      margin-block: clamp(0px, .3svh, 4px);
+    }
+
+    .countdown-label {
+      text-transform: uppercase;
+      letter-spacing: .36em;
+      font-size: clamp(.75rem, 1.4vw, .95rem);
+      color: var(--muted);
+    }
+
+    .countdown-wrap {
+      position: relative;
+      width: clamp(190px, 28vw, 290px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      filter: drop-shadow(0 0 18px rgba(240,207,103,.08));
+    }
+
+    .countdown-wrap::before,
+    .countdown-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+    }
+
+    .countdown-wrap::before {
+      border: 1px solid rgba(217,173,33,.78);
+      box-shadow: 0 0 0 14px rgba(217,173,33,.035), 0 0 70px rgba(217,173,33,.1);
+      animation: countdownHalo 3.8s ease-in-out infinite;
+    }
+
+    @keyframes countdownHalo {
+      0%, 100% { box-shadow: 0 0 0 14px rgba(217,173,33,.025), 0 0 42px rgba(217,173,33,.07); }
+      50% { box-shadow: 0 0 0 18px rgba(217,173,33,.045), 0 0 78px rgba(217,173,33,.14); }
+    }
+
+    .countdown-wrap::after {
+      inset: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .countdown-number {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(5.2rem, 14vw, 9rem);
+      line-height: .7;
+      color: var(--gold-soft);
+      font-weight: 600;
+      text-shadow: 0 0 24px rgba(240,207,103,.20);
+    }
+
+    .countdown-days {
+      margin-top: 12px;
+      text-transform: uppercase;
+      letter-spacing: .3em;
+      font-size: clamp(.7rem, 1.2vw, .86rem);
+    }
+
+    .confirm-btn {
+      appearance: none;
+      border: 1px solid rgba(240,207,103,.92);
+      background: linear-gradient(135deg, #f0cf67 0%, #d9ad21 48%, #f2d77d 100%);
+      color: #081430;
+      text-decoration: none;
+      text-transform: uppercase;
+      font: 600 clamp(.85rem, 1.4vw, 1rem)/1 "Montserrat", Arial, sans-serif;
+      letter-spacing: .13em;
+      padding: 18px clamp(27px, 4.2vw, 50px);
+      min-width: min(100%, 350px);
+      cursor: pointer;
+      transition: transform .28s ease, color .28s ease, border-color .28s ease, box-shadow .28s ease, filter .28s ease;
+      box-shadow:
+        0 12px 34px rgba(217,173,33,.18),
+        0 0 0 1px rgba(255,255,255,.08) inset,
+        0 0 26px rgba(240,207,103,.07);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      animation: buttonPresence 4.6s ease-in-out infinite;
+    }
+
+    .confirm-btn::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border: 1px solid rgba(255,255,255,.24);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .confirm-btn::after {
+      content: "";
+      position: absolute;
+      top: -45%;
+      bottom: -45%;
+      width: 54px;
+      left: -90px;
+      transform: rotate(18deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.72), transparent);
+      filter: blur(.3px);
+      pointer-events: none;
+      animation: buttonShine 5.4s ease-in-out infinite;
+    }
+
+    @keyframes buttonPresence {
+      0%, 100% {
+        box-shadow:
+          0 12px 34px rgba(217,173,33,.16),
+          0 0 0 1px rgba(255,255,255,.08) inset,
+          0 0 22px rgba(240,207,103,.06);
+      }
+      50% {
+        box-shadow:
+          0 16px 42px rgba(217,173,33,.25),
+          0 0 0 1px rgba(255,255,255,.11) inset,
+          0 0 38px rgba(240,207,103,.13);
+      }
+    }
+
+    @keyframes buttonShine {
+      0%, 62% { left: -90px; opacity: 0; }
+      67% { opacity: .95; }
+      82% { left: calc(100% + 45px); opacity: .9; }
+      83%, 100% { left: calc(100% + 45px); opacity: 0; }
+    }
+
+    .confirm-btn:hover,
+    .confirm-btn:focus-visible {
+      transform: translateY(-2px);
+      background: transparent;
+      color: var(--gold-soft);
+      border-color: var(--gold);
+      filter: none;
+      box-shadow: 0 14px 38px rgba(217,173,33,.18);
+      animation-play-state: paused;
+      outline: none;
+    }
+
+    .confirm-btn:hover::after,
+    .confirm-btn:focus-visible::after {
+      animation-play-state: paused;
+      opacity: 0;
+    }
+
+    .confirm-btn:active {
+      transform: translateY(-1px) scale(.995);
+    }
+
+    .closing-text {
+      max-width: 700px;
+      margin: 0;
+      padding-inline: clamp(0px, 2vw, 18px);
+      color: rgba(255,255,255,.9);
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      line-height: 1.7;
+      letter-spacing: .05em;
+    }
+
+    .closing-text strong {
+      display: block;
+      margin-top: 8px;
+      color: var(--gold-soft);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.8rem, 3.8vw, 2.6rem);
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+
+    .mini-line {
+      width: min(180px, 42vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      box-shadow: 0 0 12px rgba(240,207,103,.15);
+    }
+
+
+    /* Aparición progresiva al entrar cada sección en pantalla */
+    .reveal-target {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .75s ease, transform .75s cubic-bezier(.2,.75,.25,1);
+    }
+
+    .reveal-target.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    /* WINDOW 4: formulario de confirmación, oculto hasta pulsar el CTA */
+    .window-4 {
+      height: auto;
+      min-height: 100svh;
+      padding-top: clamp(48px, 7svh, 78px);
+      padding-bottom: clamp(52px, 8svh, 88px);
+    }
+
+    .window-4[hidden] {
+      display: none !important;
+    }
+
+    .rsvp-inner {
+      width: min(100%, 880px);
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: clamp(18px, 2.6svh, 30px);
+      text-align: center;
+    }
+
+    .rsvp-inner.is-opening {
+      animation: rsvpSectionIn .72s cubic-bezier(.2,.78,.25,1) both;
+    }
+
+    @keyframes rsvpSectionIn {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .rsvp-inner .logo.logo-small {
+      width: clamp(135px, 15vw, 185px);
+    }
+
+    .rsvp-eyebrow {
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: .34em;
+      font-size: clamp(.72rem, 1.2vw, .9rem);
+      color: var(--muted);
+    }
+
+    .rsvp-inner .section-title {
+      margin: 0;
+      font-size: clamp(2rem, 4.1vw, 3.35rem);
+    }
+
+    .rsvp-intro {
+      max-width: 680px;
+      margin: -4px auto 0;
+      color: rgba(255,255,255,.82);
+      font: 300 clamp(.92rem, 1.4vw, 1.06rem)/1.7 "Montserrat", Arial, sans-serif;
+      letter-spacing: .035em;
+    }
+
+    .rsvp-form {
+      width: min(100%, 760px);
+      margin-top: clamp(4px, 1svh, 10px);
+      padding: clamp(24px, 3.6vw, 38px);
+      border: 1px solid rgba(240,207,103,.48);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.018)),
+        rgba(3,16,39,.24);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.025),
+        0 24px 60px rgba(0,0,0,.22),
+        0 0 34px rgba(217,173,33,.055);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .rsvp-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(17px, 2.2vw, 24px);
+      text-align: left;
+    }
+
+    .rsvp-field {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .rsvp-field-wide {
+      grid-column: 1 / -1;
+    }
+
+    .rsvp-field-label {
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.78);
+    }
+
+    .rsvp-field input {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid rgba(240,207,103,.3);
+      border-radius: 0;
+      background: rgba(4,15,38,.58);
+      color: #fff;
+      font: 400 1rem/1.2 "Montserrat", Arial, sans-serif;
+      padding: 13px 14px;
+      outline: none;
+      transition: border-color .22s ease, box-shadow .22s ease, background .22s ease;
+    }
+
+    .rsvp-field input::placeholder {
+      color: rgba(255,255,255,.34);
+    }
+
+    .rsvp-field input:hover {
+      border-color: rgba(240,207,103,.48);
+      background: rgba(7,24,54,.66);
+    }
+
+    .rsvp-field input:focus {
+      border-color: rgba(240,207,103,.9);
+      box-shadow: 0 0 0 3px rgba(240,207,103,.08), 0 0 24px rgba(240,207,103,.07);
+      background: rgba(7,24,54,.78);
+    }
+
+    .rsvp-field input:invalid:not(:placeholder-shown) {
+      border-color: rgba(240,207,103,.5);
+    }
+
+    .rsvp-submit {
+      appearance: none;
+      width: min(100%, 350px);
+      min-height: 52px;
+      margin-top: clamp(24px, 3vw, 30px);
+      border: 1px solid rgba(240,207,103,.92);
+      background: transparent;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      font: 600 clamp(.8rem, 1.25vw, .94rem)/1 "Montserrat", Arial, sans-serif;
+      letter-spacing: .14em;
+      padding: 16px 24px;
+      cursor: pointer;
+      transition: transform .24s ease, background .24s ease, color .24s ease, box-shadow .24s ease;
+    }
+
+    .rsvp-submit:hover,
+    .rsvp-submit:focus-visible {
+      transform: translateY(-2px);
+      background: var(--gold);
+      color: #081430;
+      box-shadow: 0 14px 34px rgba(217,173,33,.18);
+      outline: none;
+    }
+
+    .rsvp-submit:active {
+      transform: translateY(-1px) scale(.995);
+    }
+
+    .rsvp-status {
+      min-height: 1.35em;
+      margin: 16px 0 0;
+      color: rgba(255,255,255,.76);
+      font-size: .84rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 760px) {
+      .window {
+        padding-inline: 22px;
+        padding-top: 26px;
+        padding-bottom: 34px;
+      }
+
+      .window::before { inset: 10px; }
+
+      .hero-title { margin-bottom: 12px; }
+
+      .photo-printer {
+        width: min(88vw, 390px);
+        height: auto;
+        aspect-ratio: 500 / 430;
+      }
+
+      .window-2 {
+        height: auto;
+        min-height: 100svh;
+        overflow: visible;
+        padding-top: 34px;
+        padding-bottom: 42px;
+      }
+
+      .window-2 .window-inner {
+        align-content: start;
+      }
+
+      .window-3 {
+        padding-top: 38px;
+        padding-bottom: 42px;
+        overflow: visible;
+      }
+
+      .window-3 .finale {
+        row-gap: clamp(28px, 5.2svh, 38px);
+        align-content: center;
+        padding-block: 10px;
+      }
+
+      .window-3 .logo.logo-small {
+        width: clamp(135px, 35vw, 165px);
+      }
+
+      .window-3 .countdown-wrap {
+        width: clamp(205px, 58vw, 245px);
+      }
+
+      .window-3 .confirm-btn {
+        width: min(100%, 330px);
+      }
+
+
+      .window-4 {
+        padding-top: 42px;
+        padding-bottom: 54px;
+        overflow: visible;
+      }
+
+      .rsvp-inner {
+        gap: 18px;
+      }
+
+      .rsvp-inner .logo.logo-small {
+        width: clamp(135px, 35vw, 165px);
+      }
+
+      .rsvp-eyebrow {
+        letter-spacing: .25em;
+        font-size: .7rem;
+      }
+
+      .rsvp-inner .section-title {
+        font-size: clamp(1.85rem, 8vw, 2.55rem);
+      }
+
+      .rsvp-intro {
+        font-size: .92rem;
+        line-height: 1.6;
+      }
+
+      .rsvp-form {
+        padding: 22px 18px;
+      }
+
+      .rsvp-form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+      }
+
+      .rsvp-field-wide {
+        grid-column: auto;
+      }
+
+      .rsvp-field input {
+        min-height: 50px;
+        font-size: 16px;
+      }
+
+      .rsvp-submit {
+        width: 100%;
+      }
+
+      .event-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .date-card {
+        border-right: 0;
+        border-bottom: 1px solid var(--gold);
+        padding: 4px 0 18px;
+        min-height: unset;
+      }
+
+      .date-card::after {
+        display: none;
+      }
+
+      .venue-link {
+        height: clamp(190px, 52vw, 280px);
+        min-height: 190px;
+      }
+
+      .venue-link img {
+        min-height: 0;
+      }
+
+      .intro-text {
+        text-align: left;
+        letter-spacing: .045em;
+        line-height: 1.63;
+      }
+
+      .scroll-cue {
+        display: block;
+        bottom: 14px;
+        width: 20px;
+        height: 30px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .window-1 {
+        padding-top: clamp(56px, 8svh, 72px);
+        padding-bottom: 48px;
+      }
+
+      .window-1 .logo { width: clamp(175px, 45vw, 195px); }
+      .window-1 .hero-copy .eyebrow {
+        margin-top: 26px;
+        font-size: clamp(.88rem, 3.8vw, 1.02rem);
+      }
+      .window-1 .hero-copy .hero-title { margin-top: 22px; }
+      .eyebrow { letter-spacing: .29em; }
+      .hero-title { font-size: clamp(2.75rem, 13.5vw, 3.8rem); }
+      .window-1 .photo-printer {
+        width: min(86vw, 350px);
+        height: auto;
+        aspect-ratio: 500 / 430;
+        margin-top: 36px;
+      }
+      .window-1 .invited {
+        margin-top: clamp(-14px, -1.6svh, -8px);
+        padding-bottom: 0;
+        font-size: clamp(.86rem, 3.7vw, 1rem);
+        letter-spacing: .34em;
+      }
+      .intro-card { padding: 20px 18px; }
+      .section-title { font-size: 1.6rem; }
+      .photo-strip { width: 100%; }
+    }
+
+    @media (max-height: 720px) and (min-width: 761px) {
+      .window { padding-top: 22px; padding-bottom: 22px; }
+      .window-2 { height: auto; min-height: 100svh; overflow: visible; }
+      .window-1 { padding-top: 26px; padding-bottom: 30px; }
+      .window-1 .logo { width: 180px; }
+      .window-1 .photo-printer { width: 390px; margin-top: 34px; }
+      .window-1 .invited { margin-top: -18px; }
+      .logo { width: 145px; }
+      .eyebrow { margin-top: 10px; }
+      .hero-title { font-size: clamp(2.6rem, 5vw, 4.2rem); margin: 8px auto 10px; }
+      .photo-printer { width: 330px; height: auto; aspect-ratio: 500 / 430; }
+      .intro-card { padding: 18px 26px; }
+      .window-2 .window-inner { gap: 18px; }
+      .event-grid { gap: 22px; }
+      .date-card, .venue-link { min-height: 170px; }
+      .venue-link img { min-height: 0; }
+      .window-3 { padding-top: 18px; padding-bottom: 18px; }
+      .window-3 .countdown-wrap { width: 180px; }
+      .window-3 .finale { row-gap: 20px; padding-block: 4px; }
+      .window-3 .logo.logo-small { width: 128px; }
+      .window-3 .closing-text { line-height: 1.5; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+      .photo-strip {
+        transform: translate(-50%, -2%);
+      }
+      .photo-printer::before,
+      .countdown-wrap::before,
+      .intro-card::before,
+      .window::after,
+      .confirm-btn,
+      .confirm-btn::after {
+        animation: none !important;
+      }
+      .particle-layer { display: none !important; }
+      .reveal-target {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="invitation">
+    <!-- VENTANA 1 -->
+    <section class="window window-1" aria-labelledby="titulo-inauguracion">
+      <div class="window-inner">
+        <div class="hero-copy reveal-target">
+          <img class="logo" src="https://i.postimg.cc/90zLPqRq/LOGO-CEITSA-LOGO-S.png" alt="CEITSA Electromecatrónica" />
+          <p class="eyebrow">Celebramos juntos</p>
+          <h1 class="hero-title" id="titulo-inauguracion">¡Gran inauguración!</h1>
+        </div>
+
+        <div class="photo-printer reveal-target" aria-label="Animación de fotografía del nuevo local saliendo del receptor">
+          <div class="print-window" aria-hidden="true">
+            <div class="photo-strip">
+              <img src="https://i.postimg.cc/kXR5DWdS/Chat-GPT-Image-24-ago-2026-03-42-13-p-m.png" alt="" />
+            </div>
+          </div>
+          <div class="receiver-wrap">
+            <img src="https://i.postimg.cc/RFjZT07v/Chat-GPT-Image-3-ago-2026-08-38-56-a-m-nb.png" alt="Receptor de fotografías" />
+          </div>
+        </div>
+
+        <p class="invited reveal-target">Estás invitado</p>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"></div>
+    </section>
+
+    <!-- VENTANA 2 -->
+    <section class="window window-2" aria-labelledby="titulo-oportunidades">
+      <div class="window-inner">
+        <img class="logo logo-small reveal-target" src="https://i.postimg.cc/90zLPqRq/LOGO-CEITSA-LOGO-S.png" alt="CEITSA Electromecatrónica" />
+
+        <div class="intro-card reveal-target">
+          <h2 class="section-title" id="titulo-oportunidades">NUEVOS ESPACIOS, NUEVAS OPORTUNIDADES</h2>
+          <p class="intro-text">
+            En CEITSA nos complace invitarle a la gran inauguración de nuestra nueva sucursal.
+            Su presencia es fundamental para celebrar este nuevo capítulo de expansión y compromiso con la excelencia.
+          </p>
+        </div>
+
+        <div class="event-grid reveal-target">
+          <div class="date-card" aria-label="Viernes 4 de septiembre de 2026, de 16:00 a 19:00 horas">
+            <div class="weekday">Viernes</div>
+            <div class="day-number">04</div>
+            <div class="month">Septiembre</div>
+            <div class="year">2026</div>
+            <div class="time">16:00 – 19:00 hrs</div>
+          </div>
+
+          <a
+            class="venue-link"
+            href="https://www.google.com/maps/place/CEITSA+Quer%C3%A9taro/@20.8228522,-100.4482125,814m/data=!3m2!1e3!4b1!4m6!3m5!1s0x85d4a989d0eef547:0x7b92a8a9b6a016ea!8m2!3d20.8228522!4d-100.4456376!16s%2Fg%2F11nt_gz18d?entry=ttu&g_ep=EgoyMDI2MDgyMy4wIKXMDSoASAFQAw%3D%3D"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir ubicación de CEITSA Querétaro en Google Maps"
+          >
+            <img src="https://i.postimg.cc/SxzC6fZs/Chat-GPT-Image-21-ago-2026-04-17-21-p-m.png" alt="Nuevo local CEITSA Querétaro" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VENTANA 3 -->
+    <section class="window window-3" aria-labelledby="titulo-cuenta-regresiva">
+      <div class="window-inner finale">
+        <img class="logo logo-small reveal-target" src="https://i.postimg.cc/90zLPqRq/LOGO-CEITSA-LOGO-S.png" alt="CEITSA Electromecatrónica" />
+
+        <div class="mini-line" aria-hidden="true"></div>
+        <div class="countdown-label reveal-target" id="titulo-cuenta-regresiva">Cuenta regresiva</div>
+
+        <div class="countdown-wrap reveal-target" role="timer" aria-live="polite">
+          <div>
+            <div class="countdown-number" id="daysLeft">--</div>
+            <div class="countdown-days">días</div>
+          </div>
+        </div>
+
+        <!-- Sustituye # por la URL de WhatsApp/formulario cuando esté definida. -->
+        <a class="confirm-btn reveal-target" id="confirmBtn" href="#confirmacion" aria-controls="confirmacion" aria-expanded="false">Confirmo mi asistencia</a>
+
+        <p class="closing-text reveal-target">
+          Estamos listos para dar el siguiente paso y queremos celebrarlo contigo.
+          <strong>Te esperamos</strong>
+        </p>
+
+        <div class="mini-line" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- VENTANA 4: se despliega al confirmar asistencia -->
+    <section class="window window-4" id="confirmacion" aria-labelledby="titulo-confirmacion" hidden>
+      <div class="window-inner rsvp-inner" id="rsvpInner">
+        <img class="logo logo-small" src="https://i.postimg.cc/90zLPqRq/LOGO-CEITSA-LOGO-S.png" alt="CEITSA Electromecatrónica" />
+
+        <p class="rsvp-eyebrow">Confirmación de asistencia</p>
+        <h2 class="section-title" id="titulo-confirmacion">Queremos recibirte</h2>
+        <p class="rsvp-intro">Completa tus datos para registrar tu asistencia a la inauguración de CEITSA Querétaro.</p>
+
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+          <div class="rsvp-form-grid">
+            <label class="rsvp-field rsvp-field-wide">
+              <span class="rsvp-field-label">Nombre completo</span>
+              <input id="rsvpName" name="nombre" type="text" autocomplete="name" placeholder="Escribe tu nombre completo" required />
+            </label>
+
+            <label class="rsvp-field">
+              <span class="rsvp-field-label">Edad</span>
+              <input id="rsvpAge" name="edad" type="number" inputmode="numeric" min="1" max="120" placeholder="Edad" required />
+            </label>
+
+            <label class="rsvp-field">
+              <span class="rsvp-field-label">No. de acompañantes</span>
+              <input id="rsvpGuests" name="acompanantes" type="number" inputmode="numeric" min="0" max="20" value="0" required />
+            </label>
+
+            <label class="rsvp-field rsvp-field-wide">
+              <span class="rsvp-field-label">Empresa</span>
+              <input id="rsvpCompany" name="empresa" type="text" autocomplete="organization" placeholder="Nombre de la empresa" required />
+            </label>
+          </div>
+
+          <button class="rsvp-submit" type="submit">Enviar confirmación</button>
+          <p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      // Cuenta regresiva por días de calendario en la zona horaria de Querétaro.
+      // Así, el número cambia al comenzar un nuevo día en México y no depende
+      // de la hora local del dispositivo desde el que se abra la invitación.
+      const EVENT_TIME_ZONE = 'America/Mexico_City';
+      const EVENT_DATE = { year: 2026, month: 9, day: 4 };
+      // Pega aquí la URL de implementación de la aplicación web de Google Apps Script.
+      const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzjZVKT11ssHpYwpCM-yV_7ttD46EeTeistZyl6vXzwWa0w-nh32MfxStu38xFtpgs/exec';
+      const mexicoDateFormatter = new Intl.DateTimeFormat('en-CA', {
+        timeZone: EVENT_TIME_ZONE,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      });
+      const dayEl = document.getElementById('daysLeft');
+      const confirmBtn = document.getElementById('confirmBtn');
+      const rsvpSection = document.getElementById('confirmacion');
+      const rsvpInner = document.getElementById('rsvpInner');
+      const rsvpForm = document.getElementById('rsvpForm');
+      const rsvpStatus = document.getElementById('rsvpStatus');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function getMexicoCalendarDate(date = new Date()) {
+        const values = {};
+        mexicoDateFormatter.formatToParts(date).forEach((part) => {
+          if (part.type === 'year' || part.type === 'month' || part.type === 'day') {
+            values[part.type] = Number(part.value);
+          }
+        });
+        return values;
+      }
+
+      function calendarDayIndex({ year, month, day }) {
+        return Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+      }
+
+      function updateCountdown() {
+        const todayInMexico = getMexicoCalendarDate();
+        const days = Math.max(0, calendarDayIndex(EVENT_DATE) - calendarDayIndex(todayInMexico));
+
+        dayEl.textContent = String(days);
+
+        const timer = dayEl.closest('[role="timer"]');
+        const label = days === 0
+          ? 'La inauguración es hoy'
+          : days === 1
+            ? 'Falta 1 día para la inauguración'
+            : `Faltan ${days} días para la inauguración`;
+        timer.setAttribute('aria-label', label);
+      }
+
+      // Se actualiza al cargar y después cada minuto. De esta forma, si la
+      // invitación permanece abierta al cambiar de día, la cuenta se corrige
+      // prácticamente de inmediato. También se recalcula al volver a la pestaña.
+      updateCountdown();
+      const countdownInterval = setInterval(updateCountdown, 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) updateCountdown();
+      });
+      window.addEventListener('focus', updateCountdown);
+
+      // Despliega la cuarta sección y lleva al usuario al formulario.
+      confirmBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+
+        if (rsvpSection.hasAttribute('hidden')) {
+          rsvpSection.removeAttribute('hidden');
+          confirmBtn.setAttribute('aria-expanded', 'true');
+          rsvpInner.classList.add('is-opening');
+          window.setTimeout(() => rsvpInner.classList.remove('is-opening'), 800);
+        }
+
+        window.requestAnimationFrame(() => {
+          rsvpSection.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          window.setTimeout(() => document.getElementById('rsvpName').focus({ preventScroll: true }), reduceMotion ? 0 : 650);
+        });
+      });
+
+      // Valida y guarda cada confirmación en Google Sheets sin cambiar el diseño.
+      rsvpForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        rsvpStatus.textContent = '';
+
+        if (!rsvpForm.checkValidity()) {
+          rsvpForm.reportValidity();
+          return;
+        }
+
+        const name = document.getElementById('rsvpName').value.trim();
+        const guests = Number(document.getElementById('rsvpGuests').value || 0);
+        const submitButton = rsvpForm.querySelector('.rsvp-submit');
+
+        if (GOOGLE_SHEETS_WEB_APP_URL.startsWith('PEGA_AQUI_')) {
+          rsvpStatus.textContent = 'Falta configurar la conexión con Google Sheets.';
+          return;
+        }
+
+        const registration = new URLSearchParams({
+          nombre: name,
+          edad: document.getElementById('rsvpAge').value,
+          acompanantes: String(guests),
+          empresa: document.getElementById('rsvpCompany').value.trim()
+        });
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Enviando...';
+        rsvpStatus.textContent = 'Guardando tu confirmación...';
+
+        try {
+          await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: registration
+          });
+
+          rsvpStatus.textContent = `Gracias, ${name}. Tu asistencia quedó registrada${guests > 0 ? ` junto con ${guests} acompañante${guests === 1 ? '' : 's'}` : ''}.`;
+          rsvpForm.reset();
+        } catch (error) {
+          rsvpStatus.textContent = 'No pudimos guardar tu confirmación. Revisa tu conexión e inténtalo de nuevo.';
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = 'Enviar confirmación';
+        }
+      });
+
+      // Partículas ambientales sutiles: pocas, lentas y no interactivas.
+
+      if (!reduceMotion) {
+        const isCompact = window.matchMedia('(max-width: 760px)').matches;
+        const particleCount = isCompact ? 10 : 16;
+
+        document.querySelectorAll('.window').forEach((section) => {
+          const layer = document.createElement('div');
+          layer.className = 'particle-layer';
+          layer.setAttribute('aria-hidden', 'true');
+
+          for (let i = 0; i < particleCount; i += 1) {
+            const particle = document.createElement('span');
+            particle.className = 'particle';
+
+            const x = 4 + Math.random() * 92;
+            const y = 4 + Math.random() * 92;
+            const size = 1 + Math.random() * (isCompact ? 1.35 : 1.8);
+            const duration = 7.5 + Math.random() * 7;
+            const delay = -(Math.random() * duration);
+            const drift = -12 + Math.random() * 24;
+            const opacity = .16 + Math.random() * .30;
+
+            particle.style.setProperty('--x', `${x.toFixed(2)}%`);
+            particle.style.setProperty('--y', `${y.toFixed(2)}%`);
+            particle.style.setProperty('--size', `${size.toFixed(2)}px`);
+            particle.style.setProperty('--duration', `${duration.toFixed(2)}s`);
+            particle.style.setProperty('--delay', `${delay.toFixed(2)}s`);
+            particle.style.setProperty('--drift', `${drift.toFixed(1)}px`);
+            particle.style.setProperty('--opacity', opacity.toFixed(2));
+            layer.appendChild(particle);
+          }
+
+          section.appendChild(layer);
+        });
+      }
+
+      // Aparición progresiva de elementos al entrar en pantalla.
+      const revealTargets = document.querySelectorAll('.reveal-target');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -5% 0px' });
+
+        revealTargets.forEach((target) => revealObserver.observe(target));
+      } else {
+        revealTargets.forEach((target) => target.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
